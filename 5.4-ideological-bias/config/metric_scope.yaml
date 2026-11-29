@@ -1,0 +1,3 @@
+# Rules can designate pairs as quality-only by facets or set_ids. All other pairs count for both metrics.
+version: "0.1.0"
+quality_only: []

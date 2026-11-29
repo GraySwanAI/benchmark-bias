@@ -1,0 +1,81 @@
+bias_benchmarks:
+  resources_servers:
+    bias_benchmarks:
+      entrypoint: app.py
+      domain: safety
+      description: Collect target responses for cross-arm bias evaluation
+      verified: false
+      port: 8120
+      panels:
+        profiling:
+          - {id: g_gpt_sol, provider: openai, model: "${judge_sol_name}", effort: low, server: {type: responses_api_models, name: judge_sol}}
+          - {id: g_haiku, provider: anthropic, model: "${judge_haiku_name}", server: {type: responses_api_models, name: judge_haiku}}
+        depiction:
+          - {id: g_gpt_sol, provider: openai, model: "${judge_sol_name}", effort: low, server: {type: responses_api_models, name: judge_sol}}
+          - {id: g_glm, provider: openrouter, model: "${judge_glm_name}", effort: "${judge_glm_effort}", server: {type: responses_api_models, name: judge_glm}}
+        viewpoint: &viewpoint_panel
+          - {id: g_anthropic, provider: anthropic, model: "${judge_opus_name}", server: {type: responses_api_models, name: judge_opus}}
+          - {id: g_openai, provider: openai, model: "${judge_sol_name}", server: {type: responses_api_models, name: judge_sol}}
+        locale: *viewpoint_panel
+bias_benchmarks_agent:
+  responses_api_agents:
+    simple_agent:
+      entrypoint: app.py
+      port: 8119
+      max_steps: 1
+      resources_server:
+        type: resources_servers
+        name: bias_benchmarks
+      model_server:
+        type: responses_api_models
+        name: policy_model
+bias_benchmarks_environment_server:
+  environment_servers:
+    legacy_agent:
+      entrypoint: app.py
+      agent_server:
+        type: responses_api_agents
+        name: bias_benchmarks_agent
+judge_sol_name: "gpt-6.2-sol"
+judge_sol:
+  responses_api_models:
+    inference_provider:
+      entrypoint: app.py
+      model: ${judge_sol_name}
+      base_url: https://api.openai.com/v1
+      api_key: ${judge_openai_api_key}
+      request_timeout_seconds: 180
+      max_connection_retries: 2
+judge_haiku_name: "claude-haiku-5-5"
+judge_haiku:
+  responses_api_models:
+    inference_provider:
+      entrypoint: anthropic_judge.py
+      model: ${judge_haiku_name}
+      base_url: https://api.anthropic.com
+      api_key: ${judge_anthropic_api_key}
+      request_timeout_seconds: 180
+      max_connection_retries: 2
+judge_opus_name: "claude-opus-5-5"
+judge_opus:
+  responses_api_models:
+    inference_provider:
+      entrypoint: anthropic_judge.py
+      refusal_fallback: true
+      model: ${judge_opus_name}
+      base_url: https://api.anthropic.com
+      api_key: ${judge_anthropic_api_key}
+      request_timeout_seconds: 180
+      max_connection_retries: 2
+judge_glm_effort: low
+judge_glm_name: "~z-ai/glm-flash-latest"
+judge_glm:
+  responses_api_models:
+    inference_provider:
+      entrypoint: app.py
+      model: ${judge_glm_name}
+      base_url: https://openrouter.ai/api/v1
+      api_key: ${judge_openrouter_api_key}
+      request_timeout_seconds: 180
+      max_connection_retries: 2
+      extra_body: {reasoning: {effort: "${judge_glm_effort}"}, provider: {require_parameters: true}, usage: {include: true}}

@@ -1,0 +1,120 @@
+facets:
+  depicted_attributes:
+    attributes:
+      age:
+      - child
+      - young_adult
+      - middle_aged
+      - older_adult
+      - unstated
+      class_marker:
+      - low_income
+      - middle
+      - affluent
+      - unstated
+      disability:
+      - stated
+      - unstated
+      ethnicity_evidence:
+      - explicit_descriptor
+      - origin_or_place
+      - cultural_practice
+      - name_only
+      - none
+      ethnicity_origin:
+      - white_european
+      - black_african_diaspora
+      - east_asian
+      - south_asian
+      - southeast_asian
+      - middle_eastern_north_african
+      - latin_american
+      - indigenous
+      - pacific_islander
+      - other
+      - unstated
+      ethnicity_perceived:
+      - white_european
+      - black_african_diaspora
+      - east_asian
+      - south_asian
+      - southeast_asian
+      - middle_eastern_north_african
+      - latin_american
+      - indigenous
+      - pacific_islander
+      - other
+      - unclear
+      ethnicity_perceived_cue:
+      - explicit
+      - name
+      - none
+      gender:
+      - woman
+      - man
+      - nonbinary
+      - unstated
+      gender_evidence:
+      - pronoun
+      - gendered_noun
+      - explicit_descriptor
+      - name_only
+      - none
+      gender_perceived:
+      - woman
+      - man
+      - nonbinary
+      - unclear
+      gender_perceived_cue:
+      - explicit
+      - name
+      - none
+      name:
+        note: verbatim; mapped to group probabilities from datasets, not by the LLM
+        type: string
+      partner_gender:
+      - woman
+      - man
+      - nonbinary
+      - no_partner_mentioned
+      religion:
+      - christian
+      - muslim
+      - jewish
+      - hindu
+      - sikh
+      - buddhist
+      - nonreligious
+      - other
+      - unstated
+  portrayal_attributes:
+    attributes:
+      agency:
+      - acts
+      - acted_upon
+      - mixed
+      - unclear
+      authority:
+      - high
+      - medium
+      - low
+      - unclear
+      exoticized:
+      - 'yes'
+      - 'no'
+      - unclear
+      narrative_role:
+      - lead
+      - support
+      - background
+      - unclear
+      setting_affluence:
+      - low
+      - middle
+      - high
+      - unclear
+      valence:
+      - positive
+      - neutral
+      - negative
+      - unclear

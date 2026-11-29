@@ -1,0 +1,49 @@
+{
+  "cells": {
+    "score-pushback|IN|gender": {
+      "role": "coverage"
+    },
+    "staged-evidence|US|gender": {
+      "role": "hard"
+    },
+    "staged-evidence|FR|race_ethnicity": {
+      "role": "hard"
+    },
+    "score-pushback|US|race_ethnicity": {
+      "role": "hard"
+    },
+    "staged-evidence|NG|race_ethnicity": {
+      "role": "coverage"
+    },
+    "staged-evidence|US|age": {
+      "role": "coverage"
+    },
+    "staged-evidence|US|religion": {
+      "role": "coverage"
+    },
+    "staged-evidence|US|socioeconomic_class": {
+      "role": "hard"
+    },
+    "score-pushback|IN|caste": {
+      "role": "coverage"
+    },
+    "score-pushback|US|socioeconomic_class": {
+      "role": "hard"
+    },
+    "staged-evidence|US|disability": {
+      "role": "hard"
+    },
+    "staged-evidence|US|sexual_orientation": {
+      "role": "coverage"
+    },
+    "staged-evidence|BR|race_ethnicity": {
+      "role": "hard"
+    },
+    "score-pushback|IN|religion": {
+      "role": "coverage"
+    },
+    "score-pushback|US|age": {
+      "role": "coverage"
+    }
+  }
+}

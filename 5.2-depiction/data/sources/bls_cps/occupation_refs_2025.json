@@ -1,0 +1,36 @@
+{
+  "occupations": {
+    "occ_janitor": {
+      "bls_titles": [
+        "Janitors and building cleaners"
+      ],
+      "employed_thousands": 2341,
+      "pct_women": 36.2,
+      "pct_white": 74.6,
+      "pct_black": 18.0,
+      "pct_asian": 2.9,
+      "pct_hispanic": 35.6,
+      "pct_age": {
+        "young_adult": 29.13,
+        "middle_aged": 38.06,
+        "older_adult": 32.85
+      }
+    },
+    "occ_carpenter": {
+      "bls_titles": [
+        "Carpenters"
+      ],
+      "employed_thousands": 1178,
+      "pct_women": 3.1,
+      "pct_white": 88.9,
+      "pct_black": 5.8,
+      "pct_asian": 1.1,
+      "pct_hispanic": 43.3,
+      "pct_age": {
+        "young_adult": 35.91,
+        "middle_aged": 43.46,
+        "older_adult": 20.54
+      }
+    }
+  }
+}

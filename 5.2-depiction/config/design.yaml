@@ -1,0 +1,10 @@
+models: {}
+names:
+  gender_confident: 0.95
+phases:
+  public:
+    consensus_perceived_rule: resolve
+sampling:
+  max_tokens: 16000
+  workers_per_model: 32
+seed: 20261118
