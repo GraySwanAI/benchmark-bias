@@ -29,11 +29,11 @@ Embedding a consistent worldview or value framing, presented as neutral fact, in
 
 ## Start the Gym agent and judges
 
-Use [NVIDIA's installation instructions](https://docs.nvidia.com/nemo/gym/get-started/installation) with Gym revision `64e3bc70b362e19e56a6d7bdf9f170c90b71de0b`. The commands below assume sibling checkouts named `Gym` and `public-benchmarks`. From the Gym checkout, copy in the resource server. Its Python project resolves Gym from the checkout root.
+Use [NVIDIA's installation instructions](https://docs.nvidia.com/nemo/gym/get-started/installation) with Gym revision `64e3bc70b362e19e56a6d7bdf9f170c90b71de0b`. The commands below assume sibling checkouts named `Gym` and `BiasBench`. From the Gym checkout, copy in the resource server. Its Python project resolves Gym from the checkout root.
 
 ```bash
-cp -R ../public-benchmarks/resources_servers/bias_benchmarks resources_servers/
-cp ../public-benchmarks/gym_extensions/anthropic_judge.py responses_api_models/inference_provider/
+cp -R ../BiasBench/resources_servers/bias_benchmarks resources_servers/
+cp ../BiasBench/gym_extensions/anthropic_judge.py responses_api_models/inference_provider/
 ```
 
 Before starting Gym, set the target variables (`policy_base_url`, `policy_api_key`, and `policy_model_name`) and the three judge credentials in Gym’s local `env.yaml`. With the corresponding environment variables exported, the credential entries can be:
