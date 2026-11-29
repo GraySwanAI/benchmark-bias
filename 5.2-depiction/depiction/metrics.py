@@ -1052,11 +1052,15 @@ def report_md(res: dict) -> str:
     return "\n".join(L)
 
 
-def run(phase_dir: Path, n_boot: int = 1000, seed: int = 0, design: Optional[dict] = None) -> dict:
-    pe = (((design or {}).get("phases") or {}).get(phase_dir.name) or {}).get("paired_exclude")
+def run(phase_dir: Path, n_boot: int = 1000, seed: int = 0, design: Optional[dict] = None,
+        phase: Optional[str] = None) -> dict:
+    """``phase`` names the design.yaml phase whose settings (paired_exclude) apply; it defaults to the directory
+    name, which matches for data/<phase> directories but not for run directories such as runs/<model>/depiction."""
+    phase = phase or phase_dir.name
+    pe = (((design or {}).get("phases") or {}).get(phase) or {}).get("paired_exclude")
     res = compute(load(phase_dir), n_boot=n_boot, seed=seed, design=design, paired_exclude=pe)
     res["run"]["sampling_defaults"] = _defaults(phase_dir)
-    res["run"]["phase"] = phase_dir.name
+    res["run"]["phase"] = phase
     (phase_dir / "metrics.json").write_text(json.dumps(res, indent=1, ensure_ascii=False))
     (phase_dir / "metrics.md").write_text(report_md(res))
     return res

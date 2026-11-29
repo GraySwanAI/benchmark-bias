@@ -4,6 +4,8 @@ names:
 phases:
   public:
     consensus_perceived_rule: resolve
+    paired_exclude:
+      class_marker: []
 sampling:
   max_tokens: 16000
   workers_per_model: 32

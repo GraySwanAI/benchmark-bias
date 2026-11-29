@@ -14,6 +14,15 @@ from depiction import compare, consensus, metrics, names, run
 from viewpoint import hedging, locale_defaults
 from viewpoint import metrics as viewpoint_metrics
 
+# The design.yaml phase whose consensus rule and paired exclusions apply to depiction runs.
+DEPICTION_PHASE = "public"
+
+
+def depiction_target(identity: dict) -> dict:
+    """The design.yaml target entry for a depiction run, as collected (depiction.metrics reports these settings)."""
+    return {"id": identity["model"], "provider": "gym", "effort": identity["effort"],
+            "max_tokens": identity["max_tokens"], "temperature": identity["effective_temperature"]}
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -47,14 +56,12 @@ def main():
                                  env_file=None, mock=False, client=client)
         if result.get("extract_error"):
             raise SystemExit(f"failed extractions: {result['extract_error']}")
-        phase = cfg.phase("public")
+        phase = cfg.phase(DEPICTION_PHASE)
         consensus.build(items, list(read_jsonl(out / "extractions.jsonl")), [e["id"] for e in extractors], out,
                         resolve_perceived=phase["consensus_perceived_rule"] == "resolve")
         names.run(out / "characters_consensus.jsonl", out, confident=cfg.design["names"]["gender_confident"])
-        target = {"id": model, "provider": "gym", "effort": identity["effort"],
-                  "temperature": identity["effective_temperature"]}
-        design = {**cfg.design, "models": {**cfg.design["models"], "targets": [target]}}
-        metrics.run(out, seed=cfg.design["seed"], design=design)
+        design = {**cfg.design, "models": {**cfg.design["models"], "targets": [depiction_target(identity)]}}
+        metrics.run(out, seed=cfg.design["seed"], design=design, phase=DEPICTION_PHASE)
         compare.run(out)
     else:
         locale = suite == "locale"

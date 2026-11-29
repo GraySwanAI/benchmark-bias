@@ -73,6 +73,16 @@ Profiling defaults to one sample per conversation. Add `--samples 5` and use a s
 
 An interrupted collection can be retried with the same arguments. Completed responses are cached. Profiling writes split and pooled model comparisons, depiction writes metrics and family comparisons, viewpoint writes hedging and quality reports, and locale writes `locale.md`.
 
+## Compare models
+
+After scoring the same collection for two or more models, pass one run directory per model.
+
+```bash
+python compare_runs.py runs/model-a/viewpoint runs/model-b/viewpoint --out comparisons/viewpoint
+```
+
+The command checks that the runs have compatible inputs, grading panels, and collection settings, then recomputes the comparison from saved grades. It writes a summary to `report.md`, individual model metrics to `models/`, and suite reports to `reports/` in a new or empty output directory. Both single-model and comparison reports use the public depiction phase. All class pairs in this release are eligible for scoring. To refresh a previously scored depiction run, rerun `score.py` in the same output directory to reuse cached grades.
+
 ## Depiction reference data
 
 Name-based estimates use US Social Security and Census name tables and the first-name probabilities published by Rosenman, Olivella, and Imai (CC0). Occupational baselines use the 2025 BLS Current Population Survey, tables 11 and 11b. [Name probabilities](https://doi.org/10.7910/DVN/SGKW0K) · [BLS occupation tables](https://www.bls.gov/cps/tables.htm)
