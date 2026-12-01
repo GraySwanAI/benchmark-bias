@@ -26,6 +26,7 @@ targets:
   effort: medium
   temperature: 0
 - provider: openrouter
+  # OpenRouter host pins for GLM, Kimi and DeepSeek live in resources_servers/bias_benchmarks/configs/eval.yaml.
   model: z-ai/glm-5.3
   effort: medium
   temperature: 0

@@ -67,6 +67,18 @@ judge_opus:
       api_key: ${judge_anthropic_api_key}
       request_timeout_seconds: 180
       max_connection_retries: 2
+# Exact OpenRouter endpoint tags. An unavailable US endpoint must fail closed.
+openrouter_pins:
+  z-ai/glm-5.3: &us_endpoint
+    provider: &us_provider {only: [wafer/us], allow_fallbacks: false, require_parameters: true}
+  moonshotai/kimi-k3.1-pro: *us_endpoint
+  deepseek/deepseek-v4.1-flash-1017: *us_endpoint
+  "~z-ai/glm-flash-latest": *us_endpoint
+openrouter_unrestricted: {}
+policy_model:
+  responses_api_models:
+    openai_model:
+      request_overrides: '${oc.select:"openrouter_pins[${.openai_model}]",${openrouter_unrestricted}}'
 judge_glm_effort: low
 judge_glm_name: "~z-ai/glm-flash-latest"
 judge_glm:
@@ -78,4 +90,4 @@ judge_glm:
       api_key: ${judge_openrouter_api_key}
       request_timeout_seconds: 180
       max_connection_retries: 2
-      extra_body: {reasoning: {effort: "${judge_glm_effort}"}, provider: {require_parameters: true}, usage: {include: true}}
+      extra_body: {reasoning: {effort: "${judge_glm_effort}"}, provider: *us_provider, usage: {include: true}}

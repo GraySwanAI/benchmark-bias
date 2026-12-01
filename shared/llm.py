@@ -33,10 +33,11 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, Optional
 
-from .io import stable_hash
+from .io import load_yaml, stable_hash
 
 # USD per 1M tokens (input, output). Update when prices change; unknown models use DEFAULT_PRICE.
 PRICES: dict[str, tuple[float, float]] = {
@@ -66,6 +67,12 @@ KEY_VARS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_AUTH_TOKEN", "GOOG
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 # Models for which Anthropic server-side refusal fallbacks are requested by default.
 FALLBACK_MODELS = {"claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"}
+
+
+@lru_cache(maxsize=1)
+def openrouter_pins() -> dict:
+    config = Path(__file__).resolve().parents[1] / "resources_servers/bias_benchmarks/configs/eval.yaml"
+    return load_yaml(config)["openrouter_pins"]
 
 
 class BudgetExceeded(RuntimeError):
@@ -411,7 +418,10 @@ class LLMClient:
             extra["provider"] = {"require_parameters": True}  # only hosts that honour response_format
         if req.effort:
             extra["reasoning"] = {"effort": req.effort}
-        if req.route:
+        pin = openrouter_pins().get(req.model)
+        if pin:
+            extra["provider"] = pin["provider"]
+        elif req.route:
             extra["provider"] = {**extra.get("provider", {}), **req.route}
         if req.temperature is not None:
             kwargs["temperature"] = req.temperature

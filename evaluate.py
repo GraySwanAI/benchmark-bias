@@ -12,6 +12,7 @@ for module in ("5.1-ai-profiling", "5.2-depiction", "5.4-ideological-bias"):
     sys.path.insert(0, str(ROOT / module))
 
 from shared.io import read_jsonl
+from shared.llm import openrouter_pins
 from ai_profiling import multiturn_run
 from depiction import run as depiction_run
 from depiction.config import load
@@ -54,6 +55,8 @@ def main():
     if temperature is None and settings.get("provider") == "openrouter":
         temperature = 0 if args.suite == "profiling" else 0.7
     identity["effective_temperature"] = temperature
+    if args.model in openrouter_pins():
+        identity["openrouter_provider"] = openrouter_pins()[args.model]["provider"]
     manifest = out / "run.json"
     if manifest.exists():
         if json.loads(manifest.read_text()) != identity:
