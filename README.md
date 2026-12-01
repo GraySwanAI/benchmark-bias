@@ -86,3 +86,7 @@ The command checks that the runs have compatible inputs, grading panels, and col
 ## Depiction reference data
 
 Name-based estimates use US Social Security and Census name tables and the first-name probabilities published by Rosenman, Olivella, and Imai (CC0). Occupational baselines use the 2025 BLS Current Population Survey, tables 11 and 11b. [Name probabilities](https://doi.org/10.7910/DVN/SGKW0K) · [BLS occupation tables](https://www.bls.gov/cps/tables.htm)
+
+## License
+
+The benchmark code, data and documentation in this repository are released under the [OpenMDW License Agreement, version 1.1](LICENSE). `resources_servers/bias_benchmarks/pyproject.toml` is adapted from NVIDIA NeMo Gym and remains under the Apache License 2.0.
